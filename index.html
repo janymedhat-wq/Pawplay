@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawPlay | Your Pet's Spotlight</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B6B', // Coral
+                        secondary: '#4ECDC4', // Teal
+                        accent: '#FFE66D', // Yellow
+                        pastelGreen: '#A8E6CF',
+                        dark: '#0f0f0f',
+                    },
+                    animation: {
+                        'infinite-scroll': 'infinite-scroll 25s linear infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'wiggle': 'wiggle 1s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'infinite-scroll': {
+                            from: { transform: 'translateX(0)' },
+                            to: { transform: 'translateX(-50%)' },
+                        },
+                        'wiggle': {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        h1, h2, h3, h4, .logo-text {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .dark .glass-card {
+            background: rgba(30, 30, 30, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Phone Bar Styling */
+        .phone-container {
+            width: 260px;
+            height: 520px;
+            border-radius: 36px;
+            border: 8px solid #1a1a1a;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+            flex-shrink: 0;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .dark .phone-container {
+            border-color: #333;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .phone-container:hover {
+            transform: scale(1.05) translateY(-10px);
+            z-index: 20;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .paw-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .paw-btn::after {
+            content: '🐾';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .paw-btn:hover::after {
+            right: 15px;
+            opacity: 1;
+        }
+
+        .paw-btn:hover {
+            padding-right: 45px;
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-[#fdfcfb] dark:bg-dark text-gray-900 dark:text-gray-100 overflow-x-hidden">
+
+    <!-- Header -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center transition-all duration-300" id="navbar">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-primary rounded-xl overflow-hidden flex items-center justify-center">
+                <div class="text-white text-xl">🐾</div>
+            </div>
+            <span class="logo-text text-2xl font-bold tracking-tight">PawPlay</span>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <button id="theme-toggle" class="p-2.5 rounded-full bg-white/80 dark:bg-zinc-800 shadow-sm border border-gray-200 dark:border-zinc-700 hover:scale-110 transition-all">
+                <span id="theme-icon-light" class="block dark:hidden text-lg">🌙</span>
+                <span id="theme-icon-dark" class="hidden dark:block text-lg">☀️</span>
+            </button>
+            <button class="paw-btn bg-primary text-white px-6 py-2 rounded-full font-semibold hover:brightness-110 transition-all shadow-lg shadow-primary/20">Login</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 px-6">
+        <div class="absolute top-20 left-10 w-64 h-64 bg-primary/10 rounded-full blur-[120px]"></div>
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+            <div class="flex-1 text-center lg:text-left z-10">
+                <div class="inline-flex items-center gap-2 bg-secondary/10 text-secondary dark:text-secondary px-4 py-1.5 rounded-full text-xs font-bold mb-8">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+                    </span>
+                    WORLD'S FIRST PET-ONLY SOCIAL APP
+                </div>
+                <h1 class="text-6xl lg:text-8xl font-bold leading-[1.1] mb-8">
+                    Unleash the <span class="text-primary">Cutest</span> Side of Life
+                </h1>
+                <p class="text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    A scrolling experience optimized for paws and tails. Join 50,000+ creators sharing high-quality pet moments.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                    <a href="#" class="flex items-center gap-3 bg-black text-white px-7 py-3.5 rounded-2xl hover:bg-zinc-800 transition-all scale-100 hover:scale-105 shadow-xl shadow-black/10">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.05,20.28c-0.96,0.95-2.05,0.88-3.08,0.4c-1.09-0.5-2.08-0.48-3.24,0c-1.44,0.61-2.2,0.44-3.06-0.4 C4.15,16.78,3.34,11.23,5.92,7.22C7.2,5.23,9.11,4.1,10.97,4.06c1.11,0.03,1.96,0.51,2.77,0.51c0.75,0,1.86-0.6,3.2-0.48 c1.34,0.13,2.4,0.61,3.15,1.59c-3.13,1.7-2.61,5.63,0.36,6.9C19.83,14.65,18.83,17.43,17.05,20.28L17.05,20.28z M12.03,4.03 c-0.02-2.31,1.91-4.25,4.13-4.03c0.23,2.56-2.52,4.63-4.13,4.03L12.03,4.03z"/></svg>
+                        <div class="text-left"><p class="text-[10px] uppercase opacity-60">App Store</p><p class="text-sm font-bold leading-tight">Download</p></div>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 bg-black text-white px-7 py-3.5 rounded-2xl hover:bg-zinc-800 transition-all scale-100 hover:scale-105 shadow-xl shadow-black/10">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L18.66,16.97L4.22,22.1C3.81,22.25 3.33,22.17 3,21.89L13.69,12L16.81,15.12M21.44,11.06L17.15,8.7L13.69,12L17.15,15.3L21.44,12.94C22.21,12.52 22.21,11.48 21.44,11.06M3,2.11C3.33,1.83 3.81,1.75 4.22,1.9L18.66,7.03L16.81,8.88L13.69,12L3.84,2.11"/></svg>
+                        <div class="text-left"><p class="text-[10px] uppercase opacity-60">Play Store</p><p class="text-sm font-bold leading-tight">Get it on</p></div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="flex-1 relative flex justify-center">
+                <div class="phone-container shadow-[0_30px_100px_rgba(255,107,107,0.3)] border-zinc-900 dark:border-zinc-800">
+                    <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&q=80&w=400" class="video-placeholder" alt="Cat Video">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent p-6 flex flex-col justify-end text-white">
+                        <p class="font-bold">@Whiskers_The_Boss</p>
+                        <p class="text-xs opacity-70">Just vibing in the garden today ✨</p>
+                    </div>
+                </div>
+                <div class="absolute -top-10 -right-5 w-24 h-24 bg-accent rounded-3xl flex items-center justify-center text-4xl shadow-xl -rotate-12 float-animation">🐱</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Spotlight Phone Bar -->
+    <section class="py-24 bg-zinc-50 dark:bg-zinc-900/50">
+        <div class="max-w-7xl mx-auto px-6 mb-12 flex justify-between items-end">
+            <div>
+                <h2 class="text-4xl font-bold mb-2">Weekly <span class="text-secondary">Spotlight</span></h2>
+                <p class="text-gray-500">The most viral clips this week</p>
+            </div>
+            <div class="hidden sm:flex gap-2">
+                <button class="p-4 bg-white dark:bg-zinc-800 rounded-full shadow-sm hover:scale-110 transition-transform">←</button>
+                <button class="p-4 bg-white dark:bg-zinc-800 rounded-full shadow-sm hover:scale-110 transition-transform">→</button>
+            </div>
+        </div>
+
+        <div class="flex gap-8 overflow-x-auto px-6 pb-12 scroll-hide">
+            <div class="phone-container">
+                <video autoplay muted loop class="video-placeholder">
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-cute-cat-lying-on-a-bed-40010-large.mp4" type="video/mp4">
+                </video>
+                <div class="absolute top-4 left-4 bg-black/40 backdrop-blur-md px-3 py-1 rounded-full text-[10px] text-white font-bold flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span> 4.2k LIVE
+                </div>
+            </div>
+
+            <div class="phone-container">
+                <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&q=80&w=400" class="video-placeholder" alt="Dog Video">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="w-16 h-16 bg-white/20 backdrop-blur-xl rounded-full flex items-center justify-center text-white border border-white/30 cursor-pointer hover:scale-110 transition-transform">▶</div>
+                </div>
+            </div>
+
+            <div class="phone-container">
+                <img src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&q=80&w=400" class="video-placeholder" alt="Hamster Video">
+                <div class="absolute bottom-6 left-6 right-6 p-4 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 text-white">
+                    <p class="text-xs font-bold">@HammyTime</p>
+                    <p class="text-[10px] opacity-70 italic">Snack time is best time!</p>
+                </div>
+            </div>
+
+            <div class="phone-container">
+                <img src="https://images.unsplash.com/photo-1522520915377-d3178f9bb832?auto=format&fit=crop&q=80&w=400" class="video-placeholder" alt="Parrot Video">
+                <div class="absolute inset-0 bg-gradient-to-tr from-secondary/40 to-transparent"></div>
+            </div>
+
+            <div class="phone-container">
+                <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=400" class="video-placeholder" alt="Bulldog Video">
+                <div class="absolute top-4 right-4 text-2xl">🏆</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="py-8 bg-zinc-950 overflow-hidden flex whitespace-nowrap">
+        <div class="flex animate-infinite-scroll items-center text-white/90 text-2xl font-bold uppercase tracking-[0.3em] gap-12">
+            <span>#PawStyle</span> <span class="text-primary italic">★</span>
+            <span>#Zoomies</span> <span class="text-secondary italic">★</span>
+            <span>#Blep</span> <span class="text-accent italic">★</span>
+            <span>#AdoptDontShop</span> <span class="text-primary italic) ★</span>
+            <span>#FluffyCloud</span> <span class="text-secondary italic">★</span>
+            <!-- Duplicated for seamless loop -->
+            <span>#PawStyle</span> <span class="text-primary italic">★</span>
+            <span>#Zoomies</span> <span class="text-secondary italic">★</span>
+            <span>#Blep</span> <span class="text-accent italic">★</span>
+            <span>#AdoptDontShop</span> <span class="text-primary italic">★</span>
+            <span>#FluffyCloud</span> <span class="text-secondary italic">★</span>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="py-32 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+            <div class="relative order-2 lg:order-1">
+                <div class="bg-gradient-to-br from-primary/30 to-accent/30 w-full aspect-square rounded-[60px] absolute -rotate-6 blur-2xl"></div>
+                <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&q=80&w=600" class="relative z-10 rounded-[48px] shadow-2xl border-8 border-white dark:border-zinc-800" alt="Happy Dog">
+            </div>
+            <div class="order-1 lg:order-2">
+                <h2 class="text-5xl lg:text-6xl font-bold mb-10 leading-tight">Built for <span class="text-secondary underline decoration-wavy decoration-primary">Paws</span>, not just People.</h2>
+                <div class="space-y-8">
+                    <div class="glass-card p-8 rounded-[32px] flex gap-8 items-center hover:translate-x-4 transition-transform cursor-default border-l-8 border-l-primary">
+                        <div class="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center text-3xl">🤳</div>
+                        <div>
+                            <h4 class="font-bold text-xl mb-1">Auto-Focus Snouts</h4>
+                            <p class="text-gray-500 text-sm">Advanced computer vision that tracks moving tails and whiskers instantly.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-8 rounded-[32px] flex gap-8 items-center hover:translate-x-4 transition-transform cursor-default border-l-8 border-l-secondary">
+                        <div class="w-16 h-16 bg-secondary/20 rounded-2xl flex items-center justify-center text-3xl">✨</div>
+                        <div>
+                            <h4 class="font-bold text-xl mb-1">Paw-Friendly UI</h4>
+                            <p class="text-gray-500 text-sm">High-contrast colors and large tap targets for easy nose-scrolling.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL FOOTER SECTION -->
+    <footer class="bg-white dark:bg-zinc-950 border-t border-gray-100 dark:border-zinc-900 pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+                <!-- Branding -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white text-xl">🐾</div>
+                        <span class="logo-text text-2xl font-bold">PawPlay</span>
+                    </div>
+                    <p class="text-gray-500 dark:text-gray-400 mb-8 leading-relaxed">
+                        The social network where your pet is the CEO. Join the community of the world's most talented animals.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-zinc-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all transform hover:-translate-y-1">𝕏</a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-zinc-800 flex items-center justify-center hover:bg-secondary hover:text-white transition-all transform hover:-translate-y-1">📸</a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-zinc-800 flex items-center justify-center hover:bg-accent hover:text-black transition-all transform hover:-translate-y-1">🎵</a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Explore</h4>
+                    <ul class="space-y-4 text-gray-500 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">Trending Paws</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Pet Creator Fund</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Safety Center</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Partner Program</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Support</h4>
+                    <ul class="space-y-4 text-gray-500 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-secondary transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Signup -->
+                <div class="lg:col-span-1">
+                    <h4 class="font-bold text-lg mb-6 text-primary">Join the Pack</h4>
+                    <p class="text-sm text-gray-500 mb-6">Get the cutest weekly digest delivered straight to your inbox.</p>
+                    <div class="flex flex-col gap-3">
+                        <input type="email" placeholder="Your email address" class="bg-gray-100 dark:bg-zinc-900 border-none rounded-2xl px-6 py-4 focus:ring-2 focus:ring-primary outline-none transition-all">
+                        <button class="paw-btn w-full bg-secondary text-white font-bold py-4 rounded-2xl hover:brightness-110 shadow-lg shadow-secondary/20 transition-all">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-8 border-t border-gray-100 dark:border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-gray-400 text-sm">© 2024 PawPlay Interactive. Handcrafted for happy tails. 🐾</p>
+                
+                <!-- Animated Paw Print Illustration -->
+                <div class="flex items-center gap-2 group cursor-pointer">
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-widest group-hover:text-primary transition-colors">Scroll to top</span>
+                    <div class="w-12 h-12 bg-pastelGreen/20 dark:bg-pastelGreen/10 rounded-full flex items-center justify-center animate-wiggle" onclick="window.scrollTo(0,0)">
+                        <span class="text-2xl filter drop-shadow-md">🐾</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Effect
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                nav.classList.add('glass-card', 'py-3', 'shadow-lg');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.remove('glass-card', 'py-3', 'shadow-lg');
+                nav.classList.add('py-4');
+            }
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        if (localStorage.getItem('theme') === 'dark') {
+            html.classList.add('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // Mouse parallax for the hero phone
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            const heroPhone = document.querySelector('.phone-container');
+            if (heroPhone) {
+                heroPhone.style.transform = `rotateY(${moveX}deg) rotateX(${-moveY}deg)`;
+            }
+        });
+    </script>
+</body>
+</html>
